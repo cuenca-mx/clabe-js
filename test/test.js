@@ -44,14 +44,18 @@ describe('validateClabe', function () {
 
 describe('getBankName', function () {
   it('resolves banks added from the Banxico list (Revolut, Altor)', function () {
-    expect(getBankName('170000000000000000')).to.equal('Revolut');
+    expect(getBankName('170000000000000000')).to.equal('Revolut Bank');
     expect(getBankName('660000000000000000')).to.equal('Altor');
     expect(BANKS['170']).to.equal('40170');
     expect(BANKS['660']).to.equal('90660');
   });
-  it('knows the new Nubank code without changing the 638 prefix mapping', function () {
-    expect(BANK_NAMES['40638']).to.equal('Nubank');
-    expect(BANKS['638']).to.equal('90638');
+  it('maps the 638 prefix to the current Nubank code (40638)', function () {
+    expect(BANKS['638']).to.equal('40638');
+    expect(BANK_NAMES['40638']).to.equal('NUBANK');
+    expect(getBankName('638000000000000000')).to.equal('NUBANK');
+  });
+  it('no longer lists the retired NU MEXICO code (90638)', function () {
+    expect(BANK_NAMES['90638']).to.equal(undefined);
   });
   it('should return bank name if the first 3 digits belong to one', function () {
     expect(getBankName(VALID_CLABE)).to.equal('Banamex');
