@@ -1,7 +1,7 @@
 [![test](https://github.com/cuenca-mx/clabe-js/actions/workflows/test.yml/badge.svg)](https://github.com/cuenca-mx/clabe-js/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/cuenca-mx/clabe-js/branch/master/graph/badge.svg)](https://codecov.io/gh/cuenca-mx/clabe-js)
 
-# clabe-js
+# @cuenca-mx/clabe-js
 
 Librería para validar, generar y resolver el banco de un número CLABE en
 México (https://es.wikipedia.org/wiki/CLABE). Mantiene paridad funcional con
@@ -11,14 +11,24 @@ Incluye tipos TypeScript publicados en `lib/index.d.ts`.
 
 ## Instalación
 
+El paquete se publica en GitHub Packages. Agrega a tu `.npmrc`:
+
 ```
-npm install clabe-js
+@cuenca-mx:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+con `NODE_AUTH_TOKEN` = un token con `read:packages` (en GitHub Actions basta
+`secrets.GITHUB_TOKEN` si el repo tiene acceso al paquete). Luego:
+
+```
+npm install @cuenca-mx/clabe-js
 ```
 
 ## Uso
 
 ```js
-const clabe = require('clabe-js');
+const clabe = require('@cuenca-mx/clabe-js');
 
 clabe.computeControlDigit('00200000000000000');
 // => '8'

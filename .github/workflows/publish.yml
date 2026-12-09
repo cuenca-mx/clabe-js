@@ -1,4 +1,4 @@
-name: cuenca-mx/clabe-js release to NPM
+name: cuenca-mx/clabe-js release to GitHub Packages
 
 on:
   release:
@@ -7,6 +7,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Use Node.js
@@ -15,10 +18,11 @@ jobs:
           node-version: '20.x'
           cache: 'npm'
           cache-dependency-path: package-lock.json
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@cuenca-mx'
       - name: Install dependencies
         run: npm ci
-      - name: Publish package on NPM 📦
+      - name: Publish package on GitHub Packages 📦
         run: npm publish
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
