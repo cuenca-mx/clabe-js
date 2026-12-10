@@ -18,8 +18,24 @@ El paquete se publica en GitHub Packages. Agrega a tu `.npmrc`:
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-con `NODE_AUTH_TOKEN` = un token con `read:packages` (en GitHub Actions basta
-`secrets.GITHUB_TOKEN` si el repo tiene acceso al paquete). Luego:
+con `NODE_AUTH_TOKEN` = un token con `read:packages`.
+
+En GitHub Actions, el repo consumidor necesita acceso al paquete (Package
+settings → Manage Actions access) **y** el job debe declarar el permiso
+`packages: read`; dar acceso al paquete por sí solo no basta. Además, pasa el
+token en el step de instalación:
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+steps:
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Luego:
 
 ```
 npm install @cuenca-mx/clabe-js
