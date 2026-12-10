@@ -1,7 +1,7 @@
 [![test](https://github.com/cuenca-mx/clabe-js/actions/workflows/test.yml/badge.svg)](https://github.com/cuenca-mx/clabe-js/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/cuenca-mx/clabe-js/branch/master/graph/badge.svg)](https://codecov.io/gh/cuenca-mx/clabe-js)
 
-# clabe-js
+# @cuenca-mx/clabe-js
 
 Librería para validar, generar y resolver el banco de un número CLABE en
 México (https://es.wikipedia.org/wiki/CLABE). Mantiene paridad funcional con
@@ -11,14 +11,42 @@ Incluye tipos TypeScript publicados en `lib/index.d.ts`.
 
 ## Instalación
 
+El paquete se publica en GitHub Packages. Agrega a `.npmrc` en la raíz de tu proyecto y haz commit de él (el
+placeholder `${NODE_AUTH_TOKEN}` se resuelve en tiempo de ejecución):
+
 ```
-npm install clabe-js
+@cuenca-mx:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+con `NODE_AUTH_TOKEN` = un token con `read:packages`.
+
+En GitHub Actions, el repo consumidor necesita acceso al paquete (Package
+settings → Manage Actions access) **y** el job debe declarar el permiso
+`packages: read`; dar acceso al paquete por sí solo no basta. Un runner limpio
+no tiene `.npmrc` de usuario: el `.npmrc` de la raíz del proyecto (el de arriba)
+debe estar committed. Además, pasa el token en el step de instalación:
+
+```yaml
+permissions:
+  contents: read
+  packages: read
+steps:
+  - run: npm ci
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+Luego:
+
+```
+npm install @cuenca-mx/clabe-js
 ```
 
 ## Uso
 
 ```js
-const clabe = require('clabe-js');
+const clabe = require('@cuenca-mx/clabe-js');
 
 clabe.computeControlDigit('00200000000000000');
 // => '8'
