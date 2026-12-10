@@ -11,7 +11,8 @@ Incluye tipos TypeScript publicados en `lib/index.d.ts`.
 
 ## Instalación
 
-El paquete se publica en GitHub Packages. Agrega a tu `.npmrc`:
+El paquete se publica en GitHub Packages. Agrega a `.npmrc` en la raíz de tu proyecto y haz commit de él (el
+placeholder `${NODE_AUTH_TOKEN}` se resuelve en tiempo de ejecución):
 
 ```
 @cuenca-mx:registry=https://npm.pkg.github.com
@@ -22,8 +23,9 @@ con `NODE_AUTH_TOKEN` = un token con `read:packages`.
 
 En GitHub Actions, el repo consumidor necesita acceso al paquete (Package
 settings → Manage Actions access) **y** el job debe declarar el permiso
-`packages: read`; dar acceso al paquete por sí solo no basta. Además, pasa el
-token en el step de instalación:
+`packages: read`; dar acceso al paquete por sí solo no basta. Un runner limpio
+no tiene `.npmrc` de usuario: el `.npmrc` de la raíz del proyecto (el de arriba)
+debe estar committed. Además, pasa el token en el step de instalación:
 
 ```yaml
 permissions:
