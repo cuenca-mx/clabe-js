@@ -49,6 +49,12 @@ describe('getBankName', function () {
     expect(BANKS['170']).to.equal('40170');
     expect(BANKS['660']).to.equal('90660');
   });
+  it('resolves Cobre (renamed from Tesored) and Openbank', function () {
+    expect(getBankName('703000000000000000')).to.equal('Cobre');
+    expect(getBankName('169000000000000000')).to.equal('Openbank');
+    expect(BANKS['703']).to.equal('90703');
+    expect(BANKS['169']).to.equal('40169');
+  });
   it('maps the 638 prefix to the current Nubank code (40638)', function () {
     expect(BANKS['638']).to.equal('40638');
     expect(BANK_NAMES['40638']).to.equal('NUBANK');
